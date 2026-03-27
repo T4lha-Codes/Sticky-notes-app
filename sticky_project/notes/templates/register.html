@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="max-width: 440px; margin: 0 auto;">
+    <div class="card">
+        <div style="text-align:center; margin-bottom:25px;">
+            <div style="font-size:2.5rem;">👤</div>
+            <h2 style="color:#333; margin-top:8px;">Account Banao</h2>
+            <p style="color:#aaa; font-size:0.9rem;">Sticky Notes use karne ke liye register karo</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div style="margin-bottom:18px;">
+                    <label>{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <small style="color:#aaa; font-size:0.78rem; display:block; margin-top:4px;">
+                            {{ field.help_text }}
+                        </small>
+                    {% endif %}
+                    {{ field.errors }}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary" style="width:100%; text-align:center;">
+                🚀 Register Karo
+            </button>
+        </form>
+
+        <p style="text-align:center; margin-top:20px; color:#888; font-size:0.9rem;">
+            Pehle se account hai?
+            <a href="{% url 'login' %}" style="color:#667eea; font-weight:700;">Login karo</a>
+        </p>
+    </div>
+</div>
+
+{% endblock %}

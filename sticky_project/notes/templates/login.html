@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="max-width: 440px; margin: 0 auto;">
+    <div class="card">
+        <div style="text-align:center; margin-bottom:25px;">
+            <div style="font-size:2.5rem;">🔐</div>
+            <h2 style="color:#333; margin-top:8px;">Wapas Aaye!</h2>
+            <p style="color:#aaa; font-size:0.9rem;">Apne notes access karne ke liye login karo</p>
+        </div>
+
+        <!-- Agar login failed hua toh error dikhao -->
+        {% if form.errors %}
+            <div style="background:#fff0f0; border:1px solid #ffcccc; border-radius:10px;
+                        padding:12px 16px; margin-bottom:20px; color:#c0392b; font-size:0.9rem;">
+                ⚠️ Username ya password galat hai. Dobara try karo.
+            </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div style="margin-bottom:18px;">
+                <label>Username</label>
+                <input type="text" name="username" autofocus autocomplete="username">
+            </div>
+
+            <div style="margin-bottom:25px;">
+                <label>Password</label>
+                <input type="password" name="password" autocomplete="current-password">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; text-align:center;">
+                🔓 Login Karo
+            </button>
+        </form>
+
+        <p style="text-align:center; margin-top:20px; color:#888; font-size:0.9rem;">
+            Account nahi hai?
+            <a href="{% url 'register' %}" style="color:#667eea; font-weight:700;">Register karo</a>
+        </p>
+    </div>
+</div>
+
+{% endblock %}

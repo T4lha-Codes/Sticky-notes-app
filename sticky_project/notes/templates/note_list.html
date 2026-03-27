@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px;">
+    <h2 class="page-title" style="margin-bottom:0;">My Notes 🗒️</h2>
+    <a href="{% url 'note_create' %}" class="btn btn-primary">+ New Note</a>
+</div>
+
+<!-- Agar koi notes nahi hain -->
+{% if not notes %}
+    <div style="text-align:center; padding: 80px 20px;">
+        <div style="font-size: 4rem;">📭</div>
+        <h3 style="color:#aaa; margin-top:15px; font-size:1.3rem;">Koi note nahi hai abhi</h3>
+        <p style="color:#bbb; margin: 10px 0 25px;">Apna pehla sticky note banao!</p>
+        <a href="{% url 'note_create' %}" class="btn btn-primary">Create First Note</a>
+    </div>
+
+{% else %}
+    <!-- Notes grid -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px;">
+        {% for note in notes %}
+        <div style="
+            background-color: {{ note.color }};
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 3px 3px 10px rgba(0,0,0,0.12);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 180px;
+            transition: transform 0.2s;
+            position: relative;
+        "
+        onmouseover="this.style.transform='translateY(-5px)'"
+        onmouseout="this.style.transform='translateY(0)'"
+        >
+            <!-- Note ka fold effect upar corner pe -->
+            <div style="
+                position:absolute; top:0; right:0;
+                width:0; height:0;
+                border-style:solid;
+                border-width:0 25px 25px 0;
+                border-color:transparent rgba(0,0,0,0.1) transparent transparent;
+                border-radius: 0 12px 0 0;
+            "></div>
+
+            <div>
+                <h3 style="margin:0 0 10px; font-size:1.05rem; color:#333; font-weight:800;">
+                    {{ note.title }}
+                </h3>
+                <p style="color:#555; font-size:0.88rem; line-height:1.5;">
+                    <!-- Zyada lamba content cut kar do -->
+                    {{ note.content|truncatechars:100 }}
+                </p>
+            </div>
+
+            <div>
+                <small style="color:#777; font-size:0.75rem; display:block; margin-bottom:10px;">
+                    🕐 {{ note.updated_at|date:"d M Y" }}
+                </small>
+                <div style="display:flex; gap:8px;">
+                    <a href="{% url 'note_edit' note.pk %}" class="btn btn-secondary"
+                       style="padding:6px 14px; font-size:0.8rem;">✏️ Edit</a>
+                    <a href="{% url 'note_delete' note.pk %}" class="btn btn-danger"
+                       style="padding:6px 14px; font-size:0.8rem;">🗑️ Delete</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+{% endblock %}

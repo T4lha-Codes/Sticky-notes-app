@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="max-width: 480px; margin: 0 auto; text-align:center;">
+    <div class="card">
+        <div style="font-size:3.5rem; margin-bottom:15px;">🗑️</div>
+        <h2 style="color:#333; margin-bottom:10px;">Delete karna chahte ho?</h2>
+        <p style="color:#666; margin-bottom:8px;">
+            Kya aap sure hain ke
+            <strong style="color:#f5576c;">"{{ note.title }}"</strong>
+            delete karna chahte hain?
+        </p>
+        <p style="color:#aaa; font-size:0.85rem; margin-bottom:30px;">
+            Yeh action undo nahi ho sakta।
+        </p>
+
+        <form method="post" style="display:flex; gap:12px; justify-content:center;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Haan, Delete Karo</button>
+            <a href="{% url 'note_list' %}" class="btn btn-secondary">Nahi, Wapas Jao</a>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
